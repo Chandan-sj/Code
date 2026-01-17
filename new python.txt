@@ -1,0 +1,502 @@
+1. Demonstrate the following string functions/methods in Python with suitable examples:
+len(), strip(), rstrip(), lstrip(), find(), rfind(), index(), rindex(),
+count(), replace(), split(), join(), upper(), lower(), swapcase(),
+title(), capitalize(), startswith(), endswith().
+
+
+text = "Hello World, Welcome to Python World!"
+words = ["Python", "is", "fun"]
+
+print(len(text))
+print(text.strip())
+print(text.rstrip())
+print(text.lstrip())
+print(text.find("World"))
+print(text.rfind("World"))
+print(text.index("Welcome"))
+print(text.rindex("World"))
+print(text.count("World"))
+print(text.replace("World", "Universe"))
+print(text.split())
+print(" ".join(words))
+print(text.upper())
+print(text.lower())
+print(text.swapcase())
+print(text.title())
+print(text.capitalize())
+print(text.strip().startswith("Hello"))
+print(text.strip().endswith("World!"))
+
+Output:
+37
+Hello World, Welcome to Python World!
+Hello World, Welcome to Python World!
+Hello World, Welcome to Python World!
+6
+31
+13
+31
+2
+Hello Universe, Welcome to Python Universe!
+['Hello', 'World,', 'Welcome', 'to', 'Python', 'World!']
+Python is fun
+HELLO WORLD, WELCOME TO PYTHON WORLD!
+hello world, welcome to python world!
+hELLO wORLD, wELCOME TO pYTHON wORLD!
+Hello World, Welcome To Python World!
+Hello world, welcome to python world!
+True
+True
+
+=== Code Execution Successful ===
+
+
+2. implementing process using Functions.(Factorial, Largest number in a list, area of shape)
+
+# Function to find factorial
+def factorial(n):
+    fact = 1
+    for i in range(1, n + 1):
+        fact = fact * i
+    return fact
+
+
+# Function to find largest number in a list
+def largest_number(lst):
+    largest = lst[0]
+    for num in lst:
+        if num > largest:
+            largest = num
+    return largest
+
+
+# Function to find area of shapes
+def area_of_shape():
+    print("1. Circle")
+    print("2. Rectangle")
+    choice = int(input("Choose shape: "))
+
+    if choice == 1:
+        r = float(input("Enter radius: "))
+        area = 3.14 * r * r
+        print("Area of Circle =", area)
+
+    elif choice == 2:
+        l = float(input("Enter length: "))
+        b = float(input("Enter breadth: "))
+        area = l * b
+        print("Area of Rectangle =", area)
+
+    else:
+        print("Invalid choice")
+
+
+# Main Program
+print("1. Factorial")
+print("2. Largest number in a list")
+print("3. Area of shape")
+
+option = int(input("Enter your choice: "))
+
+if option == 1:
+    n = int(input("Enter a number: "))
+    print("Factorial =", factorial(n))
+
+elif option == 2:
+    n = int(input("Enter number of elements: "))
+    lst = []
+    for i in range(n):
+        lst.append(int(input("Enter element: ")))
+    print("Largest number =", largest_number(lst))
+
+elif option == 3:
+    area_of_shape()
+
+else:
+    print("Invalid option")
+
+
+Output:
+1. Factorial
+2. Largest number in a list
+3. Area of shape
+Enter your choice: 1
+Enter a number: 6
+Factorial = 720
+
+Enter your choice: 2
+Enter number of elements: 4
+Enter element: 12
+Enter element: 34
+Enter element: 56
+Enter element: 23
+Largest number = 56
+
+Enter your choice: 3
+1. Circle
+2. Rectangle
+Choose shape: 1
+Enter radius: 5
+Area of Circle = 78.5
+
+Enter your choice: 3
+1. Circle
+2. Rectangle
+Choose shape: 2
+Enter length: 4
+Enter breadth: 7
+Area of Rectangle = 28.0
+
+
+3.Nested LISTS: Write a program to read a 3 × 3 matrix and Find the transpose of a matrix addition ,subtraction, multiplication of two 3 × 3 matrices, Check whether two given 3 × 3 matrices are identical or not.
+
+# Read two 3x3 matrices
+A = []
+B = []
+
+print("Enter elements of Matrix A:")
+for i in range(3):
+    row = []
+    for j in range(3):
+        row.append(int(input()))
+    A.append(row)
+
+print("Enter elements of Matrix B:")
+for i in range(3):
+    row = []
+    for j in range(3):
+        row.append(int(input()))
+    B.append(row)
+
+# Subtraction
+sub = [[0]*3 for i in range(3)]
+for i in range(3):
+    for j in range(3):
+        sub[i][j] = A[i][j] - B[i][j]
+
+print("Subtraction of matrices:")
+for row in sub:
+    print(row)
+
+# Multiplication
+mul = [[0]*3 for i in range(3)]
+for i in range(3):
+    for j in range(3):
+        for k in range(3):
+            mul[i][j] += A[i][k] * B[k][j]
+
+print("Multiplication of matrices:")
+for row in mul:
+    print(row)
+
+# Check identical
+identical = True
+for i in range(3):
+    for j in range(3):
+        if A[i][j] != B[i][j]:
+            identical = False
+
+if identical:
+    print("Matrices are Identical")
+else:
+    print("Matrices are Not Identical")
+
+Output:
+Enter elements of Matrix A:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Enter elements of Matrix B:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Subtraction of matrices:
+[0, 0, 0]
+[0, 0, 0]
+[0, 0, 0]
+Multiplication of matrices:
+[30, 36, 42]
+[66, 81, 96]
+[102, 126, 150]
+Matrices are Identical
+
+
+4 Implementing programs using Strings. (Reverse, palindrome, character count, replacing characters).
+
+s = "madam"
+
+print("Original String:", s)
+
+# 1. Reverse String
+reverse_s = s[::-1]
+print("Reversed String:", reverse_s)
+
+# 2. Palindrome Check
+if s == reverse_s:
+    print("Palindrome: YES")
+else:
+    print("Palindrome: NO")
+
+# 3. Character Count
+char_count = {}
+for ch in s:
+    char_count[ch] = char_count.get(ch, 0) + 1
+
+print("Character Count:", char_count)
+
+# 4. Replace Characters
+replaced = s.replace("a", "*")
+print("Replaced String:", replaced)
+
+Output:
+
+Original String: madam
+Reversed String: madam
+Palindrome: YES
+Character Count: {'m': 2, 'a': 2, 'd': 1}
+Replaced String: m*d*m
+
+
+5.Scientific problems using Conditionals and Iterative loops. (Number series and different Patterns)
+
+print("SCIENTIFIC PROBLEMS USING CONDITIONALS AND LOOPS\n")
+
+n = int(input("Enter how many Fibonacci numbers: "))
+
+a, b = 0, 1
+print("\nFibonacci Series:")
+
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+
+
+
+limit = int(input("\n\nEnter limit to generate prime numbers: "))
+
+print("\nPrime Numbers:")
+for num in range(2, limit + 1):
+    is_prime = True
+
+    for i in range(2, num):
+        if num % i == 0:
+            is_prime = False
+            break
+
+    if is_prime:
+        print(num, end=" ")
+
+
+
+rows = int(input("\n\nEnter number of rows for star pattern: "))
+print("\nStar Pattern:")
+
+for i in range(1, rows + 1):
+    print("1" * i)
+
+
+rows = int(input("\nEnter number of rows for number pyramid: "))
+print("\nNumber Pyramid:")
+
+for i in range(1, rows + 1):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()
+
+Output:
+SCIENTIFIC PROBLEMS USING CONDITIONALS AND LOOPS
+
+Enter how many Fibonacci numbers: 6
+
+Fibonacci Series:
+0 1 1 2 3 5 
+
+Enter limit to generate prime numbers: 20
+
+Prime Numbers:
+2 3 5 7 11 13 17 19 
+
+Enter number of rows for star pattern: 5
+
+Star Pattern:
+1
+11
+111
+1111
+11111
+
+Enter number of rows for number pyramid: 4
+
+Number Pyramid:
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+
+=== Code Execution Successful ===
+
+
+6. Numpy Library: Linear Algebra
+a) Write a python program to find rank, determinant, and trace of an array.
+b) Write a python program to find eigen values of matrices
+d) Write a python program to solve a linear matrix equation, or system of linear scalar 
+equations
+
+
+import numpy as np
+
+print("NUMPY LINEAR ALGEBRA OPERATIONS\n")
+
+# ------------------------------------------------------------
+# MATRIX A
+# ------------------------------------------------------------
+A = np.array([[4, 2, 3],
+              [3, 1, 2],
+              [2, 1, 1]])
+
+print("Matrix A:\n", A)
+
+# ------------------------------------------------------------
+# (a) Rank, Determinant, Trace
+# ------------------------------------------------------------
+rank = np.linalg.matrix_rank(A)
+det = np.linalg.det(A)
+trace_val = np.trace(A)
+
+print("\n--- (a) Basic Matrix Properties ---")
+print("Rank of A:", rank)
+print("Determinant of A:", det)
+print("Trace of A:", trace_val)
+
+# ------------------------------------------------------------
+# (b) Eigenvalues and Eigenvectors
+# ------------------------------------------------------------
+eigenvalues, eigenvectors = np.linalg.eig(A)
+
+print("\n--- (b) Eigenvalues and Eigenvectors ---")
+print("Eigenvalues:\n", eigenvalues)
+print("Eigenvectors:\n", eigenvectors)
+
+# ------------------------------------------------------------
+# (c) Solving a System of Linear Equations A * x = B
+# ------------------------------------------------------------
+
+# Example equations:
+# 4x + 2y + 3z = 7
+# 3x + 1y + 2z = 8
+# 2x + 1y + 1z = 3
+
+B = np.array([7, 8, 3])
+
+solution = np.linalg.solve(A, B)
+
+print("\n--- (c) Solution of A * x = B ---")
+print("B Vector:", B)
+print("Solution (x, y, z):\n", solution)
+
+Output:
+NUMPY LINEAR ALGEBRA OPERATIONS
+
+Matrix A:
+ [[4 2 3]
+ [3 1 2]
+ [2 1 1]]
+
+Rank of A: 3
+Determinant of A: -1.0
+Trace of A: 6
+
+Eigenvalues:
+ [ 6.37228132 -0.37228132  0.        ]
+Eigenvectors:
+ [[-0.782        0.2298     0.4082]
+  [-0.5211      0.5257    -0.8164]
+  [-0.3416     -0.8192    -0.4082]]
+
+Solving Linear System A * x = B
+Solution (x, y, z):
+ [1. 2. 0.]
+
+=== Code Execution Successful ===
+
+
+8. Create a colour images using NumPy in Python.
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Create a 100x100 colour image (RGB)
+image = np.zeros((100, 100, 3), dtype=np.uint8)
+
+# Set colors
+image[:, :, 0] = 255   # Red
+image[30:70, 30:70, 1] = 255   # Green square
+image[50:90, 50:90, 2] = 255   # Blue square
+
+# Display image
+plt.imshow(image)
+plt.title("Colour Image using NumPy")
+plt.axis("off")
+plt.show()
+
+
+
+9.LAB PROGRAM: Implementing Pandas Series with Labels
+
+import pandas as pd
+
+# Creating a Pandas Series with labels (index)
+data = [10, 20, 30, 40, 50]
+labels = ["A", "B", "C", "D", "E"]
+
+series = pd.Series(data, index=labels)
+
+print("Pandas Series with Labels:\n")
+print(series)
+
+# Accessing elements using labels
+print("\nAccess value with label 'C':", series["C"])
+
+# Performing operations
+print("\nSeries multiplied by 2:\n", series * 2)
+
+
+output:
+
+Pandas Series with Labels:
+
+A    10
+B    20
+C    30
+D    40
+E    50
+dtype: int64
+
+Access value with label 'C': 30
+
+Series multiplied by 2:
+ A     20
+B     40
+C     60
+D     80
+E    100
+dtype: int64
+
+=== Code Execution Successful ===
+
+
+
+
+
